@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#070c1b">
 <link rel="icon" href="assets/app-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+Tamil:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#070c1b;--bg2:#0b1430;--card:rgba(17,27,52,.62);--line:rgba(120,150,220,.18);
@@ -201,11 +201,6 @@ footer .who img{width:56px}
 footer b{color:var(--ink)}
 .toTop{position:fixed;right:18px;bottom:18px;z-index:40;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:rgba(17,27,52,.85);color:var(--ink);font-size:18px;cursor:pointer;opacity:0;transform:translateY(20px);transition:.3s}
 .toTop.on{opacity:1;transform:none}
-/* Tamil */
-.ta{font-family:"Noto Sans Tamil","Latha","Nirmala UI",sans-serif;color:#c4b5fd;font-size:.9em;line-height:1.75;margin:8px 0 0;letter-spacing:0;text-transform:none}
-body.no-ta .ta{display:none}
-#taBtn{background:rgba(167,139,250,.12);border:1px solid rgba(167,139,250,.5);color:#ddd6fe;border-radius:99px;padding:7px 12px;font:600 12px "Noto Sans Tamil",Inter,sans-serif;cursor:pointer;white-space:nowrap}
-body.no-ta #taBtn{background:none;color:var(--mute);border-color:var(--line)}
 /* HUD */
 .hud{position:relative}
 .hud .cn{position:absolute;width:26px;height:26px;border-color:var(--cy);border-style:solid;opacity:.85}
@@ -252,7 +247,6 @@ body.no-ta #taBtn{background:none;color:var(--mute);border-color:var(--line)}
   <div class="logo-ring"><img src="assets/college-logo.png" alt="Arignar Anna College (Arts & Science), Krishnagiri"></div>
   <div class="l-college">Arignar Anna College (Arts &amp; Science), Krishnagiri</div>
   <div class="l-dept">Department of Biotechnology presents</div>
-  <div class="ta" style="margin:-8px 0 0;animation:fadeUp .8s .6s both">அறிஞர் அண்ணா கல்லூரி (கலை &amp; அறிவியல்), கிருஷ்ணகிரி · உயிரித் தொழில்நுட்பத் துறை வழங்கும்</div>
   <div class="l-title"><span class="grad">DNA Primer</span></div>
   <div class="l-bases" id="lBases"></div>
   <div class="l-bar"><i id="lBar"></i></div>
@@ -278,7 +272,6 @@ body.no-ta #taBtn{background:none;color:var(--mute);border-color:var(--line)}
       <a href="#download">Download</a>
       <a class="cta" href="tool.html">Open tool →</a>
     </div>
-    <button id="taBtn" title="Show or hide Tamil explanations">அ தமிழ்</button>
     <button id="fsBtn" title="Full screen for the expo">⛶ Expo</button>
   </div>
 </nav>
@@ -288,9 +281,7 @@ body.no-ta #taBtn{background:none;color:var(--mute);border-color:var(--line)}
   <div>
     <span class="tag"><i></i> Bioinformatics · Dry-lab project</span>
     <h1>Design <span class="grad">PCR primers</span><br>in seconds.</h1>
-    <p class="lead">DNA Primer reads a DNA sequence and finds the best pair of primers to copy a gene, checking GC content, melting temperature and errors automatically.</p>
-    <p class="ta">DNA Primer ஒரு DNA வரிசையைப் படித்து, ஒரு ஜீனை நகலெடுக்கத் தேவையான சிறந்த ப்ரைமர் ஜோடியைக் கண்டுபிடிக்கிறது. GC அளவு, உருகும் வெப்பநிலை, பிழைகள் அனைத்தையும் தானாகவே சரிபார்க்கிறது.</p>
-    <p class="lead" style="margin-top:14px"><span class="type" id="typer"></span></p>
+    <p class="lead">DNA Primer reads a DNA sequence and finds the best pair of primers to copy a gene, checking GC content, melting temperature and errors automatically.<br><br><span class="type" id="typer"></span></p>
     <div class="btns">
       <a class="btn pri" href="tool.html">🧬 Launch DNA Primer</a>
       <a class="btn sec" href="#learn">📖 Learn the science</a>
@@ -319,7 +310,6 @@ body.no-ta #taBtn{background:none;color:var(--mute);border-color:var(--line)}
       <div class="kicker">01 · The basics</div>
       <h2>DNA is a code written with <span class="grad">4 letters</span></h2>
       <p class="sub">Every living thing carries instructions in DNA. The code uses only four bases, and they always pair the same way. A sticks to T, and G sticks to C.</p>
-      <p class="ta">எல்லா உயிரினங்களின் வாழ்க்கை வழிமுறைகளும் DNA-வில் உள்ளன. DNA நான்கு எழுத்துகளால் ஆனது: A, T, G, C. A எப்போதும் T-யுடனும், G எப்போதும் C-யுடனும் இணையும்.</p>
       <div class="pairs">
         <div class="bp"><span class="base bA">A</span>═<span class="base bT">T</span> Adenine – Thymine · 2 bonds</div>
         <div class="bp"><span class="base bG">G</span>≡<span class="base bC">C</span> Guanine – Cytosine · 3 bonds</div>
@@ -327,9 +317,9 @@ body.no-ta #taBtn{background:none;color:var(--mute);border-color:var(--line)}
     </div>
 
     <div class="grid g3" style="margin-top:40px">
-      <div class="card reveal d1"><div class="ic">🧬</div><h3>What is a gene?</h3><p>A gene is one part of the DNA code that holds the recipe for something, like insulin or the colour of a flower.</p><p class="ta">ஜீன் என்பது DNA-வின் ஒரு பகுதி. இன்சுலின் அல்லது பூவின் நிறம் போன்ற ஒன்றின் செய்முறை அதில் உள்ளது.</p></div>
-      <div class="card reveal d2"><div class="ic">🔬</div><h3>What is PCR?</h3><p>PCR is a "DNA photocopier". It makes millions of copies of one gene in a small tube, in about two hours.</p><p class="ta">PCR என்பது DNA-வின் "ஜெராக்ஸ் இயந்திரம்". சுமார் இரண்டு மணி நேரத்தில் ஒரு ஜீனின் கோடிக்கணக்கான நகல்களை உருவாக்குகிறது.</p></div>
-      <div class="card reveal d3"><div class="ic">🎯</div><h3>What is a primer?</h3><p>A primer is a short piece of DNA (18–25 letters) that sticks to the start of the gene and tells PCR where to begin copying.</p><p class="ta">ப்ரைமர் என்பது 18–25 எழுத்துகள் கொண்ட சிறிய DNA துண்டு. அது ஜீனின் தொடக்கத்தில் ஒட்டிக்கொண்டு, நகலெடுப்பை எங்கே தொடங்க வேண்டும் என்று PCR-க்குச் சொல்கிறது.</p></div>
+      <div class="card reveal d1"><div class="ic">🧬</div><h3>What is a gene?</h3><p>A gene is one part of the DNA code that holds the recipe for something, like insulin or the colour of a flower.</p></div>
+      <div class="card reveal d2"><div class="ic">🔬</div><h3>What is PCR?</h3><p>PCR is a "DNA photocopier". It makes millions of copies of one gene in a small tube, in about two hours.</p></div>
+      <div class="card reveal d3"><div class="ic">🎯</div><h3>What is a primer?</h3><p>A primer is a short piece of DNA (18–25 letters) that sticks to the start of the gene and tells PCR where to begin copying.</p></div>
     </div>
 
     <div class="bind reveal" style="margin-top:30px">
@@ -339,7 +329,6 @@ body.no-ta #taBtn{background:none;color:var(--mute);border-color:var(--line)}
       <div class="ticks" id="ticks"></div>
       <div class="strand" id="primerRow"></div>
       <p class="sub" style="font-size:14px;margin-top:14px">The pink primer only sticks where every letter pairs correctly (A with T, G with C). That is why primer design must be exact.</p>
-      <p class="ta" style="font-size:14px">ஒவ்வொரு எழுத்தும் சரியாக இணையும் இடத்தில் மட்டுமே ப்ரைமர் ஒட்டும் (A–T, G–C). அதனால்தான் ப்ரைமர் வடிவமைப்பு மிகத் துல்லியமாக இருக்க வேண்டும்.</p>
     </div>
   </div>
 </section>
@@ -351,14 +340,13 @@ body.no-ta #taBtn{background:none;color:var(--mute);border-color:var(--line)}
       <div class="kicker">02 · How PCR works</div>
       <h2>Heat, cool, warm. <span class="grad">Repeat 30 times.</span></h2>
       <p class="sub">Each PCR cycle has three steps. Every cycle doubles the DNA, so the number of copies grows very fast.</p>
-      <p class="ta">ஒவ்வொரு PCR சுழற்சியிலும் மூன்று படிகள் உள்ளன. ஒவ்வொரு சுழற்சியிலும் DNA இரட்டிப்பாகிறது, அதனால் நகல்கள் மிக வேகமாகப் பெருகுகின்றன.</p>
     </div>
     <div class="pcr" style="margin-top:30px">
       <div class="card reveal">
         <div class="steps">
-          <div class="step s1 on"><div class="t">95°C</div><div><h4>1 · Denature</h4><p>Heat splits the double strand into two single strands.</p><p class="ta" style="font-size:13px">வெப்பத்தால் இரட்டை இழை இரண்டு ஒற்றை இழைகளாகப் பிரிகிறது.</p></div></div>
-          <div class="step s2"><div class="t">55°C</div><div><h4>2 · Anneal</h4><p>Cooling lets the primers stick to their matching places.</p><p class="ta" style="font-size:13px">குளிர்விக்கும்போது ப்ரைமர்கள் பொருந்தும் இடங்களில் ஒட்டுகின்றன.</p></div></div>
-          <div class="step s3"><div class="t">72°C</div><div><h4>3 · Extend</h4><p>Taq polymerase adds bases and builds the new strand.</p><p class="ta" style="font-size:13px">Taq பாலிமரேஸ் நொதி புதிய DNA இழையைக் கட்டுகிறது.</p></div></div>
+          <div class="step s1 on"><div class="t">95°C</div><div><h4>1 · Denature</h4><p>Heat splits the double strand into two single strands.</p></div></div>
+          <div class="step s2"><div class="t">55°C</div><div><h4>2 · Anneal</h4><p>Cooling lets the primers stick to their matching places.</p></div></div>
+          <div class="step s3"><div class="t">72°C</div><div><h4>3 · Extend</h4><p>Taq polymerase adds bases and builds the new strand.</p></div></div>
         </div>
         <div class="thermo">🌡️ <div class="tube"><i id="thermo"></i></div> <span id="thermoT">95°C</span></div>
       </div>
@@ -383,7 +371,6 @@ body.no-ta #taBtn{background:none;color:var(--mute);border-color:var(--line)}
       <div class="kicker">03 · After PCR: check the result</div>
       <h2>Gel electrophoresis: <span class="grad">see your DNA</span></h2>
       <p class="sub">After PCR, scientists check the copies on a gel. Electric current pulls DNA through the gel. Small pieces travel fast and far; big pieces move slowly. Press Run and watch.</p>
-      <p class="ta">PCR முடிந்ததும், நகல்களை ஜெல்லில் சரிபார்க்கிறார்கள். மின்சாரம் DNA-வை ஜெல் வழியாக இழுக்கிறது. சிறிய துண்டுகள் வேகமாகவும் தொலைவாகவும் செல்கின்றன; பெரிய துண்டுகள் மெதுவாக நகர்கின்றன. Run அழுத்திப் பாருங்கள்.</p>
     </div>
     <div class="gelgrid">
       <div class="card reveal">
@@ -398,10 +385,10 @@ body.no-ta #taBtn{background:none;color:var(--mute);border-color:var(--line)}
       <div class="card reveal d1">
         <h3>How it works</h3>
         <ol class="gsteps">
-          <li>Load the PCR samples into the wells at the top.<div class="ta" style="font-size:13px">PCR மாதிரிகளை மேலே உள்ள குழிகளில் ஏற்றவும்.</div></li>
-          <li>Switch on 100 volts. DNA is negative, so it moves to the + side.<div class="ta" style="font-size:13px">100 வோல்ட் மின்சாரம் கொடுக்கவும். DNA எதிர் மின்னூட்டம் கொண்டது, அதனால் + பக்கம் நகரும்.</div></li>
-          <li>Small DNA moves faster through the gel than big DNA.<div class="ta" style="font-size:13px">சிறிய DNA, பெரிய DNA-வை விட வேகமாக நகரும்.</div></li>
-          <li>Under UV light the DNA glows as bands. Compare with the ladder to read the size.<div class="ta" style="font-size:13px">UV ஒளியில் DNA பட்டைகளாக ஒளிரும். ஏணியுடன் (ladder) ஒப்பிட்டு அளவைக் கண்டறியலாம்.</div></li>
+          <li>Load the PCR samples into the wells at the top.</li>
+          <li>Switch on 100 volts. DNA is negative, so it moves to the + side.</li>
+          <li>Small DNA moves faster through the gel than big DNA.</li>
+          <li>Under UV light the DNA glows as bands. Compare with the ladder to read the size.</li>
         </ol>
         <label style="display:block;margin-top:16px;font-size:14px;color:var(--mute)" for="gelSize">Your PCR product size (bp), shown in lane "You"</label>
         <input class="field" id="gelSize" type="number" min="80" max="2000" value="530" style="margin-top:6px;letter-spacing:1px">
@@ -417,15 +404,14 @@ body.no-ta #taBtn{background:none;color:var(--mute);border-color:var(--line)}
       <div class="kicker">04 · The DNA Primer app</div>
       <h2>Everything a lab needs <span class="grad">before PCR</span></h2>
       <p class="sub">The same engine runs as an Android app and on this website. It follows NCBI Primer-BLAST settings and the Primer3 method used by scientists.</p>
-      <p class="ta">இதே இயந்திரம் Android செயலியிலும் இந்த இணையதளத்திலும் இயங்குகிறது. விஞ்ஞானிகள் பயன்படுத்தும் NCBI Primer-BLAST, Primer3 முறைகளைப் பின்பற்றுகிறது.</p>
     </div>
     <div class="grid g3" style="margin-top:34px">
-      <div class="card reveal d1"><div class="ic">⚗️</div><h3>Design</h3><p>Paste a gene and get ranked primer pairs with GC %, Tm, GC clamp, hairpin and dimer checks, product size and a ready PCR program.</p><p class="ta" style="font-size:13px">ஜீனை ஒட்டினால், சிறந்த ப்ரைமர் ஜோடிகள் தரவரிசையுடன் கிடைக்கும்.</p></div>
-      <div class="card reveal d2"><div class="ic">🌐</div><h3>Get from NCBI</h3><p>Type a gene name like "GAPDH Homo sapiens" or an accession number, and the sequence comes straight from the NCBI database.</p><p class="ta" style="font-size:13px">ஜீனின் பெயரைத் தட்டச்சு செய்தால் NCBI தரவுத்தளத்திலிருந்து வரிசை நேரடியாக வரும்.</p></div>
-      <div class="card reveal d3"><div class="ic">📚</div><h3>Universal primers</h3><p>Ready primers for 16S, ITS, 18S/28S, COI, rbcL, matK, M13, T7 and more, used to identify bacteria, fungi, plants and animals.</p><p class="ta" style="font-size:13px">பாக்டீரியா, பூஞ்சை, தாவரங்களை அடையாளம் காணத் தயார் ப்ரைமர்கள்.</p></div>
-      <div class="card reveal d1"><div class="ic">✅</div><h3>Check any primer</h3><p>Paste a primer to see its GC %, melting temperature and quality warnings at once.</p><p class="ta" style="font-size:13px">எந்த ப்ரைமரையும் ஒட்டி அதன் தரத்தை உடனே சரிபார்க்கலாம்.</p></div>
-      <div class="card reveal d2"><div class="ic">🔎</div><h3>Specificity check</h3><p>One tap sends a pair to NCBI Primer-BLAST to make sure it copies only the gene you want.</p><p class="ta" style="font-size:13px">ப்ரைமர் நாம் விரும்பும் ஜீனை மட்டுமே நகலெடுக்கிறதா என்று சரிபார்க்கும்.</p></div>
-      <div class="card reveal d3"><div class="ic">🧾</div><h3>Order sheet</h3><p>Save your favourite primers and copy or share an order list for the lab supplier.</p><p class="ta" style="font-size:13px">பிடித்த ப்ரைமர்களைச் சேமித்து ஆர்டர் பட்டியலாகப் பகிரலாம்.</p></div>
+      <div class="card reveal d1"><div class="ic">⚗️</div><h3>Design</h3><p>Paste a gene and get ranked primer pairs with GC %, Tm, GC clamp, hairpin and dimer checks, product size and a ready PCR program.</p></div>
+      <div class="card reveal d2"><div class="ic">🌐</div><h3>Get from NCBI</h3><p>Type a gene name like "GAPDH Homo sapiens" or an accession number, and the sequence comes straight from the NCBI database.</p></div>
+      <div class="card reveal d3"><div class="ic">📚</div><h3>Universal primers</h3><p>Ready primers for 16S, ITS, 18S/28S, COI, rbcL, matK, M13, T7 and more, used to identify bacteria, fungi, plants and animals.</p></div>
+      <div class="card reveal d1"><div class="ic">✅</div><h3>Check any primer</h3><p>Paste a primer to see its GC %, melting temperature and quality warnings at once.</p></div>
+      <div class="card reveal d2"><div class="ic">🔎</div><h3>Specificity check</h3><p>One tap sends a pair to NCBI Primer-BLAST to make sure it copies only the gene you want.</p></div>
+      <div class="card reveal d3"><div class="ic">🧾</div><h3>Order sheet</h3><p>Save your favourite primers and copy or share an order list for the lab supplier.</p></div>
     </div>
     <div class="btns reveal" style="justify-content:center;margin-top:34px"><a class="btn pri" href="tool.html">🧬 Open the full tool</a></div>
   </div>
@@ -438,7 +424,6 @@ body.no-ta #taBtn{background:none;color:var(--mute);border-color:var(--line)}
       <div class="kicker">05 · Try it live</div>
       <h2>Type a primer. <span class="grad">See the science.</span></h2>
       <p class="sub">This uses the real engine from the app. Type or tap an example below.</p>
-      <p class="ta">எந்த ப்ரைமரையும் தட்டச்சு செய்யுங்கள்; அதன் GC அளவும் உருகும் வெப்பநிலையும் உடனே தெரியும்.</p>
     </div>
     <div class="try" style="margin-top:30px">
       <div class="card reveal">
@@ -479,7 +464,6 @@ body.no-ta #taBtn{background:none;color:var(--mute);border-color:var(--line)}
         <div class="ic">✍️</div>
         <h3>Write your name in DNA</h3>
         <p>Computers store letters as 0s and 1s. DNA can store them too: every letter becomes 4 bases.</p>
-        <p class="ta" style="font-size:14px">கணினிகள் எழுத்துகளை 0, 1 ஆகச் சேமிக்கின்றன. DNA-வும் சேமிக்க முடியும்: ஒவ்வொரு எழுத்தும் 4 அடிப்படைகளாக மாறும்.</p>
         <input class="field" id="nameIn" placeholder="Type your name" maxlength="14" style="margin-top:14px;text-transform:none;letter-spacing:1px" aria-label="Your name">
         <div class="dnaname" id="nameOut"></div>
       </div>
@@ -488,7 +472,6 @@ body.no-ta #taBtn{background:none;color:var(--mute);border-color:var(--line)}
         <h3 style="margin-bottom:14px">DNA Quiz</h3>
         <div class="qbar"><i id="qbar"></i></div>
         <p class="q" id="qText"></p>
-        <p class="ta" id="qTa" style="margin:-8px 0 14px"></p>
         <div class="opts" id="qOpts"></div>
         <div class="explain" id="qExplain"></div>
         <div id="certBox">
@@ -509,7 +492,6 @@ body.no-ta #taBtn{background:none;color:var(--mute);border-color:var(--line)}
       <div>
         <div class="kicker">07 · Take it with you</div>
         <h2>Get DNA Primer on <span class="grad">your phone</span></h2>
-        <p class="ta" style="margin-top:-4px">இந்தச் செயலியை உங்கள் போனில் பெறுங்கள் · இணையம் இல்லாமலும் இயங்கும்</p>
         <div class="appshot"><img src="assets/app-icon.png" alt="DNA Primer app icon"><div><b>DNA Primer 1.3.1</b><br><span style="color:var(--mute);font-size:14px">Android 8+ · 650 KB · works offline</span></div></div>
         <div class="btns">
           <a class="btn pri" href="downloads/DNA-Primer-1.3.1.apk" download>⬇ Download Android app</a>
@@ -708,8 +690,8 @@ function startCounters(){
     ["At which temperature does DNA separate in PCR?",["37°C","55°C","72°C","95°C"],3,"At 95°C the two strands split apart (denaturation)."],
     ["Which enzyme builds new DNA in PCR?",["Amylase","Taq polymerase","Pepsin","Lipase"],1,"Taq polymerase comes from a hot-spring bacterium, so it survives the heat."],
     ["After 10 PCR cycles, 1 DNA molecule becomes about…",["10 copies","100 copies","1,024 copies","20 copies"],2,"2¹⁰ = 1,024. The copies double every cycle."]
-  ],QT=["அடினைன் (A) எந்த அடிப்படையுடன் இணையும்?", "PCR என்ன செய்கிறது?", "ஒரு PCR ப்ரைமர் பொதுவாக எவ்வளவு நீளம் இருக்கும்?", "ப்ரைமரின் சிறந்த GC அளவு என்ன?", "PCR-இல் DNA எந்த வெப்பநிலையில் பிரிகிறது?", "PCR-இல் புதிய DNA-வைக் கட்டும் நொதி எது?", "10 PCR சுழற்சிகளுக்குப் பிறகு 1 DNA மூலக்கூறு சுமார் எத்தனை ஆகும்?"],i=0,score=0,answered=false;window.__quizLast=0;
-  function show(){var q=Q[i];answered=false;$("qText").textContent=(i+1)+". "+q[0];$("qTa").textContent=QT[i];$("certBox").classList.remove("on");$("qExplain").textContent="";
+  ],i=0,score=0,answered=false;window.__quizLast=0;
+  function show(){var q=Q[i];answered=false;$("qText").textContent=(i+1)+". "+q[0];$("certBox").classList.remove("on");$("qExplain").textContent="";
     $("qbar").style.width=(i/Q.length*100)+"%";
     $("qOpts").innerHTML=q[1].map(function(o,k){return '<button class="opt" data-k="'+k+'">'+o+"</button>";}).join("");
     $("qOpts").querySelectorAll(".opt").forEach(function(b){b.onclick=function(){if(answered)return;answered=true;var k=+b.dataset.k;
@@ -718,7 +700,7 @@ function startCounters(){
     $("qNext").textContent=i===Q.length-1?"Finish":"Next →";}
   $("qNext").onclick=function(){
     if(i===Q.length-1){$("qbar").style.width="100%";$("qText").textContent=score>=6?"🏆 DNA Champion! "+score+"/"+Q.length:score>=4?"🎉 Great job! "+score+"/"+Q.length:"👍 Good try! "+score+"/"+Q.length;
-      $("qOpts").innerHTML="";$("qTa").textContent="விளையாடியதற்கு நன்றி! உங்கள் சான்றிதழைப் பெறுங்கள்.";$("qExplain").textContent="Type your name below to get your Young DNA Scientist certificate!";window.__quizLast=score;$("certBox").classList.add("on");$("qNext").textContent="Play again";i=-1;score=0;return;}
+      $("qOpts").innerHTML="";$("qExplain").textContent="Type your name below to get your Young DNA Scientist certificate!";window.__quizLast=score;$("certBox").classList.add("on");$("qNext").textContent="Play again";i=-1;score=0;return;}
     if(i===-1){i=0;$("qScore").textContent="Score 0";$("certBox").classList.remove("on");return show();}
     i++;show();};
   show();
@@ -791,7 +773,6 @@ function startCounters(){
     c.fillStyle="#9aa8c7";c.font="600 24px Inter, Arial";c.fillText("ARIGNAR ANNA COLLEGE (ARTS & SCIENCE), KRISHNAGIRI · DEPARTMENT OF BIOTECHNOLOGY",W/2,350);
     c.fillStyle="#ffffff";c.font="900 74px Inter, Arial";c.fillText("Certificate of Achievement",W/2,450);
     c.fillStyle="#22d3ee";c.font="700 40px Inter, Arial";c.fillText("YOUNG DNA SCIENTIST",W/2,510);
-    c.fillStyle="#c4b5fd";c.font="600 30px 'Noto Sans Tamil', 'Nirmala UI', sans-serif";c.fillText("இளம் DNA விஞ்ஞானி",W/2,556);
     c.fillStyle="#9aa8c7";c.font="400 28px Inter, Arial";c.fillText("This certificate is proudly presented to",W/2,630);
     var ng=c.createLinearGradient(W/2-400,0,W/2+400,0);ng.addColorStop(0,"#22d3ee");ng.addColorStop(1,"#f472b6");
     c.fillStyle=ng;var fs=96;c.font="900 "+fs+"px Inter, Arial";while(c.measureText(name).width>1300&&fs>40){fs-=4;c.font="900 "+fs+"px Inter, Arial";}c.fillText(name,W/2,735);
@@ -809,12 +790,6 @@ function startCounters(){
   $("certBtn").onclick=make;
   $("certClose").onclick=function(){$("certModal").classList.remove("on");};
   $("certModal").onclick=function(e){if(e.target===this)this.classList.remove("on");};
-})();
-
-/* ---------- Tamil toggle ---------- */
-(function(){
-  try{if(localStorage.getItem("ta")==="off")document.body.classList.add("no-ta");}catch(e){}
-  $("taBtn").onclick=function(){var off=document.body.classList.toggle("no-ta");try{localStorage.setItem("ta",off?"off":"on");}catch(e){}};
 })();
 
 /* ---------- reveal on scroll, nav highlight, top button, fullscreen ---------- */
