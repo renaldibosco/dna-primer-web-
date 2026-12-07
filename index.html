@@ -1,0 +1,636 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DNA Primer — Design PCR primers · Arignar Anna College, Krishnagiri</title>
+<meta name="description" content="DNA Primer: design PCR primers in seconds. A bioinformatics project by Paul Renaldi, Department of Biotechnology, Arignar Anna College (Arts & Science), Krishnagiri.">
+<meta name="theme-color" content="#070c1b">
+<link rel="icon" href="assets/app-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#070c1b;--bg2:#0b1430;--card:rgba(17,27,52,.62);--line:rgba(120,150,220,.18);
+  --ink:#e8eefc;--mute:#9aa8c7;--cy:#22d3ee;--vi:#a78bfa;--pk:#f472b6;
+  --A:#34d399;--T:#f87171;--G:#fbbf24;--C:#60a5fa;
+  --mono:"JetBrains Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Inter",system-ui,sans-serif;overflow-x:hidden}
+a{color:inherit}
+img{max-width:100%}
+.grad{background:linear-gradient(90deg,var(--cy),var(--vi),var(--pk));-webkit-background-clip:text;background-clip:text;color:transparent}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+
+/* ---------- LOADER ---------- */
+#loader{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:radial-gradient(800px 500px at 50% 40%,#13204a 0%,#070c1b 70%);transition:opacity .8s ease,visibility .8s;cursor:pointer;text-align:center;padding:20px}
+#loader.done{opacity:0;visibility:hidden}
+.logo-ring{position:relative;width:210px;height:210px;display:grid;place-items:center}
+.logo-ring:before{content:"";position:absolute;inset:-8px;border-radius:50%;background:conic-gradient(from 0deg,var(--cy),var(--vi),var(--pk),var(--G),var(--cy));animation:spin 2.4s linear infinite;-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 5px),#000 calc(100% - 4px));mask:radial-gradient(farthest-side,transparent calc(100% - 5px),#000 calc(100% - 4px))}
+.logo-ring:after{content:"";position:absolute;inset:6px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.12),rgba(255,255,255,.02));box-shadow:0 0 60px rgba(34,211,238,.35),inset 0 0 30px rgba(167,139,250,.25)}
+.logo-ring img{position:relative;z-index:2;width:165px;animation:pop 1s cubic-bezier(.2,1.4,.4,1) both,float 3s ease-in-out 1s infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pop{from{transform:scale(.3) rotate(-20deg);opacity:0}to{transform:none;opacity:1}}
+@keyframes float{50%{transform:translateY(-6px)}}
+.l-college{font-weight:800;font-size:clamp(18px,3.2vw,26px);letter-spacing:.5px;animation:fadeUp .8s .3s both}
+.l-dept{color:var(--mute);font-size:14px;letter-spacing:3px;text-transform:uppercase;animation:fadeUp .8s .5s both}
+.l-title{font-size:clamp(34px,7vw,64px);font-weight:900;margin:4px 0 0;animation:fadeUp .8s .8s both;line-height:1.05}
+.l-bases{font-family:var(--mono);font-size:15px;letter-spacing:4px;height:22px;color:var(--mute)}
+.l-bases b{font-weight:700}
+.l-bar{width:min(360px,80vw);height:6px;border-radius:9px;background:rgba(255,255,255,.08);overflow:hidden}
+.l-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cy),var(--vi),var(--pk));box-shadow:0 0 18px var(--cy);transition:width .15s linear}
+.l-pct{font-family:var(--mono);font-size:13px;color:var(--mute)}
+.l-skip{position:absolute;bottom:22px;font-size:12px;color:var(--mute);opacity:.7}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+/* ---------- BACKGROUND ---------- */
+#bgfx{position:fixed;inset:0;z-index:-2;pointer-events:none}
+.blob{position:fixed;z-index:-3;border-radius:50%;filter:blur(90px);opacity:.35;pointer-events:none}
+.b1{width:520px;height:520px;background:#0e7490;top:-160px;left:-120px;animation:drift 18s ease-in-out infinite}
+.b2{width:460px;height:460px;background:#6d28d9;top:30%;right:-160px;animation:drift 22s ease-in-out infinite reverse}
+.b3{width:380px;height:380px;background:#be185d;bottom:-140px;left:30%;opacity:.22;animation:drift 26s ease-in-out infinite}
+@keyframes drift{50%{transform:translate(60px,40px) scale(1.1)}}
+#glow{position:fixed;width:420px;height:420px;border-radius:50%;pointer-events:none;z-index:-1;background:radial-gradient(circle,rgba(34,211,238,.10),transparent 60%);transform:translate(-50%,-50%);left:-500px;top:-500px}
+
+/* ---------- NAV ---------- */
+.nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);background:rgba(7,12,27,.6);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:14px;height:66px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:18px;white-space:nowrap}
+#fsBtn{white-space:nowrap}
+.brand img{width:40px;height:40px;object-fit:contain}
+.links{display:flex;gap:4px;margin-left:auto}
+.links a{white-space:nowrap;text-decoration:none;font-size:14px;color:var(--mute);padding:8px 12px;border-radius:99px;transition:.2s}
+.links a:hover,.links a.on{color:var(--ink);background:rgba(255,255,255,.06)}
+.links a.cta{color:#fff;background:linear-gradient(90deg,#06b6d4,#8b5cf6)}
+#fsBtn{background:none;border:1px solid var(--line);color:var(--mute);border-radius:99px;padding:7px 12px;font:600 12px Inter;cursor:pointer}
+#fsBtn:hover{color:var(--ink);border-color:var(--cy)}
+@media(max-width:860px){.links a:not(.cta){display:none}}
+
+/* ---------- HERO ---------- */
+.hero{position:relative;min-height:calc(100vh - 66px);display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:20px;padding:40px 0}
+.tag{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--cy);border:1px solid rgba(34,211,238,.35);background:rgba(34,211,238,.08);padding:6px 12px;border-radius:99px}
+.tag i{width:8px;height:8px;border-radius:50%;background:var(--cy);box-shadow:0 0 12px var(--cy);animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.3}}
+.hero h1{font-size:clamp(40px,6.4vw,78px);line-height:1.02;margin:18px 0 16px;font-weight:900;letter-spacing:-1.5px}
+.hero p.lead{font-size:clamp(16px,1.8vw,19px);color:var(--mute);max-width:560px}
+.type{font-family:var(--mono);color:var(--ink)}
+.type:after{content:"▋";color:var(--cy);animation:pulse 1s infinite}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;padding:14px 22px;border-radius:14px;transition:transform .2s,box-shadow .2s;border:0;cursor:pointer;font-size:15px;font-family:inherit}
+.btn.pri{color:#fff;background:linear-gradient(90deg,#06b6d4,#8b5cf6);box-shadow:0 10px 30px rgba(34,211,238,.3)}
+.btn.sec{color:var(--ink);background:rgba(255,255,255,.05);border:1px solid var(--line)}
+.btn:hover{transform:translateY(-3px);box-shadow:0 14px 36px rgba(139,92,246,.35)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:34px;max-width:600px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}
+.stat b{display:block;font-size:24px;font-weight:800}
+.stat span{font-size:11.5px;color:var(--mute)}
+#helix{width:100%;height:min(640px,78vh)}
+@media(max-width:860px){.hero{grid-template-columns:1fr;text-align:center}.hero p.lead{margin:0 auto}.btns{justify-content:center}.stats{grid-template-columns:repeat(2,1fr);margin:30px auto 0}#helix{height:360px;order:-1}}
+
+/* ---------- SECTIONS ---------- */
+section{padding:90px 0}
+.kicker{font-family:var(--mono);font-size:13px;color:var(--cy);letter-spacing:3px;text-transform:uppercase}
+h2{font-size:clamp(30px,4.4vw,48px);line-height:1.1;margin:10px 0 14px;font-weight:900;letter-spacing:-.8px}
+.sub{color:var(--mute);max-width:680px;font-size:17px}
+.grid{display:grid;gap:18px}
+.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:repeat(2,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:900px){.g3,.g4{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){.g3,.g2,.g4{grid-template-columns:1fr}}
+.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:transform .3s,border-color .3s,box-shadow .3s;overflow:hidden}
+.card:hover{transform:translateY(-6px);border-color:rgba(34,211,238,.45);box-shadow:0 20px 50px rgba(0,0,0,.35),0 0 0 1px rgba(34,211,238,.15)}
+.card .ic{width:50px;height:50px;border-radius:14px;display:grid;place-items:center;font-size:24px;margin-bottom:14px;background:linear-gradient(135deg,rgba(34,211,238,.18),rgba(167,139,250,.18));border:1px solid var(--line)}
+.card h3{margin:0 0 8px;font-size:19px}
+.card p{margin:0;color:var(--mute);font-size:15px}
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+
+/* base pairs */
+.pairs{display:flex;gap:14px;flex-wrap:wrap;margin-top:18px}
+.bp{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:14px;padding:10px 14px;font-family:var(--mono);font-weight:700}
+.base{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:9px;color:#06101f;font-weight:800}
+.bA{background:var(--A)}.bT{background:var(--T)}.bG{background:var(--G)}.bC{background:var(--C)}
+.seqline{font-family:var(--mono);font-size:clamp(13px,1.9vw,18px);letter-spacing:3px;word-break:break-all;line-height:2}
+.sA{color:var(--A)}.sT{color:var(--T)}.sG{color:var(--G)}.sC{color:var(--C)}
+
+/* primer binding animation */
+.bind{background:rgba(5,10,24,.6);border:1px solid var(--line);border-radius:18px;padding:22px;overflow:hidden}
+.strand{font-family:var(--mono);font-size:clamp(12px,1.8vw,17px);letter-spacing:3px;white-space:nowrap}
+.primerbar{display:inline-block;font-family:var(--mono);font-size:clamp(12px,1.8vw,17px);letter-spacing:3px;padding:3px 0;border-radius:6px;background:linear-gradient(90deg,rgba(244,114,182,.25),rgba(167,139,250,.25));border:1px solid var(--pk);color:#fff;animation:land 4s ease-in-out infinite}
+@keyframes land{0%{transform:translate(220px,-40px);opacity:0}30%,80%{transform:none;opacity:1}100%{transform:none;opacity:0}}
+.ticks{font-family:var(--mono);letter-spacing:3px;color:var(--pk);font-size:clamp(12px,1.8vw,17px);white-space:nowrap;line-height:1}
+.bind .strand{overflow-x:auto}
+
+/* PCR */
+.pcr{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:stretch}
+@media(max-width:860px){.pcr{grid-template-columns:1fr}}
+.steps{display:grid;gap:12px}
+.step{display:flex;gap:16px;align-items:center;padding:16px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.03);transition:.4s}
+.step.on{border-color:var(--cy);background:rgba(34,211,238,.10);box-shadow:0 0 30px rgba(34,211,238,.15)}
+.step .t{font-family:var(--mono);font-weight:800;font-size:24px;min-width:84px;text-align:center}
+.step.s1 .t{color:#f87171}.step.s2 .t{color:#60a5fa}.step.s3 .t{color:#fbbf24}
+.step h4{margin:0;font-size:17px}.step p{margin:2px 0 0;color:var(--mute);font-size:14px}
+.thermo{display:flex;align-items:center;gap:12px;margin-top:6px;color:var(--mute);font-size:14px}
+.thermo .tube{flex:1;height:10px;border-radius:9px;background:rgba(255,255,255,.08);overflow:hidden}
+.thermo .tube i{display:block;height:100%;border-radius:9px;transition:width .8s,background .8s}
+.sim{display:flex;flex-direction:column}
+.copies{font-size:clamp(30px,5vw,46px);font-weight:900;font-family:var(--mono)}
+input[type=range]{width:100%;accent-color:#22d3ee}
+#dots{display:grid;grid-template-columns:repeat(32,1fr);gap:3px;margin-top:14px;flex:1;align-content:start}
+#dots i{aspect-ratio:1;border-radius:50%;background:linear-gradient(135deg,var(--cy),var(--vi));animation:dot .4s ease both}
+@keyframes dot{from{transform:scale(0)}}
+
+/* try */
+.try{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+@media(max-width:860px){.try{grid-template-columns:1fr}}
+.field{width:100%;font:600 17px var(--mono);letter-spacing:2px;color:var(--ink);background:rgba(5,10,24,.7);border:1px solid var(--line);border-radius:14px;padding:16px;text-transform:uppercase}
+.field:focus{outline:none;border-color:var(--cy);box-shadow:0 0 0 4px rgba(34,211,238,.15)}
+.meter{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.meter div{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center}
+.meter b{display:block;font-size:26px;font-family:var(--mono)}
+.meter span{font-size:12px;color:var(--mute)}
+.gcbar{height:12px;border-radius:9px;background:rgba(255,255,255,.08);position:relative;margin-top:16px;overflow:hidden}
+.gcbar .zone{position:absolute;left:40%;width:20%;top:0;bottom:0;background:rgba(74,222,128,.25);border-left:2px solid #4ade80;border-right:2px solid #4ade80}
+.gcbar .fill{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,var(--cy),var(--vi));transition:width .4s}
+.checks{list-style:none;padding:0;margin:14px 0 0;font-size:14px}
+.checks li{padding:5px 0;border-bottom:1px dashed var(--line)}
+.checks .ok:before{content:"✓  ";color:#4ade80;font-weight:800}
+.checks .warn:before{content:"!  ";color:#fbbf24;font-weight:800}
+.checks .info:before{content:"i  ";color:var(--cy);font-weight:800}
+.chip{display:inline-block;font-size:12px;padding:6px 10px;border-radius:99px;border:1px solid var(--line);margin:8px 6px 0 0;cursor:pointer;font-family:var(--mono);background:rgba(255,255,255,.03);color:var(--ink)}
+.chip:hover{border-color:var(--cy)}
+
+/* name in DNA */
+.dnaname{margin-top:16px;padding:18px;border-radius:16px;background:rgba(5,10,24,.7);border:1px solid var(--line);min-height:110px}
+.dnaname .row{display:flex;flex-wrap:wrap;gap:3px}
+.dnaname .row span{display:inline-grid;place-items:center;width:24px;height:28px;border-radius:6px;font:800 13px var(--mono);color:#06101f;animation:dot .3s ease both}
+.dnaname .row.bottom span{opacity:.75}
+.dnaname .link{height:10px;display:flex;flex-wrap:wrap;gap:3px}
+.dnaname .link i{width:24px;display:flex;justify-content:center}
+.dnaname .link i:after{content:"";width:2px;height:10px;background:rgba(255,255,255,.25)}
+
+/* quiz */
+.quiz .q{font-size:20px;font-weight:700;margin:0 0 14px}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;font:500 16px Inter;color:var(--ink);padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.03);cursor:pointer;transition:.2s}
+.opt:hover{border-color:var(--cy)}
+.opt.right{border-color:#4ade80;background:rgba(74,222,128,.14)}
+.opt.wrong{border-color:#f87171;background:rgba(248,113,113,.14)}
+.qbar{height:6px;border-radius:9px;background:rgba(255,255,255,.08);margin-bottom:18px;overflow:hidden}
+.qbar i{display:block;height:100%;background:linear-gradient(90deg,var(--cy),var(--vi));transition:width .4s}
+.qfoot{display:flex;justify-content:space-between;align-items:center;margin-top:16px;color:var(--mute);font-size:14px}
+.explain{margin-top:12px;color:var(--mute);font-size:14px;min-height:22px}
+
+/* download */
+.dl{display:grid;grid-template-columns:1.2fr .8fr;gap:22px;align-items:center}
+@media(max-width:860px){.dl{grid-template-columns:1fr;text-align:center}}
+.qr{background:#fff;border-radius:20px;padding:16px;display:inline-block;box-shadow:0 0 50px rgba(34,211,238,.25)}
+.qr img,.qr canvas{display:block}
+.appshot{display:flex;align-items:center;gap:16px;margin:18px 0}
+.appshot img{width:72px;height:72px;border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+@media(max-width:860px){.appshot{justify-content:center}}
+
+/* footer */
+footer{border-top:1px solid var(--line);padding:40px 0 50px;color:var(--mute);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}
+footer .who{display:flex;align-items:center;gap:14px}
+footer .who img{width:56px}
+footer b{color:var(--ink)}
+.toTop{position:fixed;right:18px;bottom:18px;z-index:40;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:rgba(17,27,52,.85);color:var(--ink);font-size:18px;cursor:pointer;opacity:0;transform:translateY(20px);transition:.3s}
+.toTop.on{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<!-- ============ LOADING SCREEN ============ -->
+<div id="loader" title="Tap to skip">
+  <div class="logo-ring"><img src="assets/college-logo.png" alt="Arignar Anna College (Arts & Science), Krishnagiri"></div>
+  <div class="l-college">Arignar Anna College (Arts &amp; Science), Krishnagiri</div>
+  <div class="l-dept">Department of Biotechnology presents</div>
+  <div class="l-title"><span class="grad">DNA Primer</span></div>
+  <div class="l-bases" id="lBases"></div>
+  <div class="l-bar"><i id="lBar"></i></div>
+  <div class="l-pct" id="lPct">0%</div>
+  <div class="l-skip">tap anywhere to skip</div>
+</div>
+
+<div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+<canvas id="bgfx"></canvas>
+<div id="glow"></div>
+
+<!-- ============ NAV ============ -->
+<nav class="nav">
+  <div class="wrap">
+    <a class="brand" href="#home"><img src="assets/college-logo.png" alt=""><span>DNA <span class="grad">Primer</span></span></a>
+    <div class="links">
+      <a href="#learn">Learn</a>
+      <a href="#pcr">PCR</a>
+      <a href="#features">App</a>
+      <a href="#try">Try it</a>
+      <a href="#play">Play</a>
+      <a href="#download">Download</a>
+      <a class="cta" href="tool.html">Open tool →</a>
+    </div>
+    <button id="fsBtn" title="Full screen for the expo">⛶ Expo</button>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<header id="home" class="wrap hero">
+  <div>
+    <span class="tag"><i></i> Bioinformatics · Dry-lab project</span>
+    <h1>Design <span class="grad">PCR primers</span><br>in seconds.</h1>
+    <p class="lead">DNA Primer reads a DNA sequence and finds the best pair of primers to copy a gene, checking GC content, melting temperature and errors automatically.<br><br><span class="type" id="typer"></span></p>
+    <div class="btns">
+      <a class="btn pri" href="tool.html">🧬 Launch DNA Primer</a>
+      <a class="btn sec" href="#learn">📖 Learn the science</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><b data-count="4">0</b><span>bases: A T G C</span></div>
+      <div class="stat"><b data-count="30" data-suffix="+">0</b><span>universal primers</span></div>
+      <div class="stat"><b data-count="100" data-suffix="%">0</b><span>works offline</span></div>
+      <div class="stat"><b data-count="3" data-suffix="s">0</b><span>to design a pair</span></div>
+    </div>
+  </div>
+  <canvas id="helix" aria-label="Rotating DNA double helix"></canvas>
+</header>
+
+<!-- ============ LEARN ============ -->
+<section id="learn">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="kicker">01 · The basics</div>
+      <h2>DNA is a code written with <span class="grad">4 letters</span></h2>
+      <p class="sub">Every living thing carries instructions in DNA. The code uses only four bases, and they always pair the same way. A sticks to T, and G sticks to C.</p>
+      <div class="pairs">
+        <div class="bp"><span class="base bA">A</span>═<span class="base bT">T</span> Adenine – Thymine · 2 bonds</div>
+        <div class="bp"><span class="base bG">G</span>≡<span class="base bC">C</span> Guanine – Cytosine · 3 bonds</div>
+      </div>
+    </div>
+
+    <div class="grid g3" style="margin-top:40px">
+      <div class="card reveal d1"><div class="ic">🧬</div><h3>What is a gene?</h3><p>A gene is one part of the DNA code that holds the recipe for something, like insulin or the colour of a flower.</p></div>
+      <div class="card reveal d2"><div class="ic">🔬</div><h3>What is PCR?</h3><p>PCR is a "DNA photocopier". It makes millions of copies of one gene in a small tube, in about two hours.</p></div>
+      <div class="card reveal d3"><div class="ic">🎯</div><h3>What is a primer?</h3><p>A primer is a short piece of DNA (18–25 letters) that sticks to the start of the gene and tells PCR where to begin copying.</p></div>
+    </div>
+
+    <div class="bind reveal" style="margin-top:30px">
+      <div class="kicker" style="margin-bottom:12px">A primer finds its matching place</div>
+      <div class="strand" id="tplStrand"></div>
+      <div style="height:8px"></div>
+      <div class="ticks" id="ticks"></div>
+      <div class="strand" id="primerRow"></div>
+      <p class="sub" style="font-size:14px;margin-top:14px">The pink primer only sticks where every letter pairs correctly (A with T, G with C). That is why primer design must be exact.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PCR ============ -->
+<section id="pcr">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="kicker">02 · How PCR works</div>
+      <h2>Heat, cool, warm. <span class="grad">Repeat 30 times.</span></h2>
+      <p class="sub">Each PCR cycle has three steps. Every cycle doubles the DNA, so the number of copies grows very fast.</p>
+    </div>
+    <div class="pcr" style="margin-top:30px">
+      <div class="card reveal">
+        <div class="steps">
+          <div class="step s1 on"><div class="t">95°C</div><div><h4>1 · Denature</h4><p>Heat splits the double strand into two single strands.</p></div></div>
+          <div class="step s2"><div class="t">55°C</div><div><h4>2 · Anneal</h4><p>Cooling lets the primers stick to their matching places.</p></div></div>
+          <div class="step s3"><div class="t">72°C</div><div><h4>3 · Extend</h4><p>Taq polymerase adds bases and builds the new strand.</p></div></div>
+        </div>
+        <div class="thermo">🌡️ <div class="tube"><i id="thermo"></i></div> <span id="thermoT">95°C</span></div>
+      </div>
+      <div class="card sim reveal d1">
+        <div class="kicker">Cycle simulator</div>
+        <div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:8px">
+          <div>After <b id="cyc">5</b> cycles</div>
+          <div class="copies grad" id="copies">32</div>
+        </div>
+        <input type="range" id="cycR" min="0" max="35" value="5" aria-label="Number of PCR cycles">
+        <div class="small" style="color:var(--mute);font-size:13px" id="copyText">copies of the gene from 1 starting molecule</div>
+        <div id="dots"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FEATURES ============ -->
+<section id="features">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="kicker">03 · The DNA Primer app</div>
+      <h2>Everything a lab needs <span class="grad">before PCR</span></h2>
+      <p class="sub">The same engine runs as an Android app and on this website. It follows NCBI Primer-BLAST settings and the Primer3 method used by scientists.</p>
+    </div>
+    <div class="grid g3" style="margin-top:34px">
+      <div class="card reveal d1"><div class="ic">⚗️</div><h3>Design</h3><p>Paste a gene and get ranked primer pairs with GC %, Tm, GC clamp, hairpin and dimer checks, product size and a ready PCR program.</p></div>
+      <div class="card reveal d2"><div class="ic">🌐</div><h3>Get from NCBI</h3><p>Type a gene name like "GAPDH Homo sapiens" or an accession number, and the sequence comes straight from the NCBI database.</p></div>
+      <div class="card reveal d3"><div class="ic">📚</div><h3>Universal primers</h3><p>Ready primers for 16S, ITS, 18S/28S, COI, rbcL, matK, M13, T7 and more, used to identify bacteria, fungi, plants and animals.</p></div>
+      <div class="card reveal d1"><div class="ic">✅</div><h3>Check any primer</h3><p>Paste a primer to see its GC %, melting temperature and quality warnings at once.</p></div>
+      <div class="card reveal d2"><div class="ic">🔎</div><h3>Specificity check</h3><p>One tap sends a pair to NCBI Primer-BLAST to make sure it copies only the gene you want.</p></div>
+      <div class="card reveal d3"><div class="ic">🧾</div><h3>Order sheet</h3><p>Save your favourite primers and copy or share an order list for the lab supplier.</p></div>
+    </div>
+    <div class="btns reveal" style="justify-content:center;margin-top:34px"><a class="btn pri" href="tool.html">🧬 Open the full tool</a></div>
+  </div>
+</section>
+
+<!-- ============ TRY ============ -->
+<section id="try">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="kicker">04 · Try it live</div>
+      <h2>Type a primer. <span class="grad">See the science.</span></h2>
+      <p class="sub">This uses the real engine from the app. Type or tap an example below.</p>
+    </div>
+    <div class="try" style="margin-top:30px">
+      <div class="card reveal">
+        <input class="field" id="tryIn" value="AGAGTTTGATCCTGGCTCAG" maxlength="40" spellcheck="false" aria-label="Primer sequence">
+        <div>
+          <span class="chip" data-p="AGAGTTTGATCCTGGCTCAG">16S 27F</span>
+          <span class="chip" data-p="TACGGYTACCTTGTTACGACTT">16S 1492R</span>
+          <span class="chip" data-p="TAATACGACTCACTATAGGG">T7</span>
+          <span class="chip" data-p="ATATATATATATATAT">bad primer</span>
+        </div>
+        <div class="seqline" id="tryColor" style="margin-top:14px"></div>
+        <div class="small" style="color:var(--mute);font-size:13px">Partner strand (what it sticks to):</div>
+        <div class="seqline" id="tryComp" style="opacity:.75"></div>
+      </div>
+      <div class="card reveal d1">
+        <div class="meter">
+          <div><b id="mLen">–</b><span>length</span></div>
+          <div><b id="mGC">–</b><span>GC content</span></div>
+          <div><b id="mTm">–</b><span>melting temp</span></div>
+        </div>
+        <div class="gcbar"><div class="fill" id="gcFill"></div><div class="zone"></div></div>
+        <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--mute);margin-top:4px"><span>0%</span><span style="color:#4ade80">ideal 40–60%</span><span>100%</span></div>
+        <ul class="checks" id="tryChecks"></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PLAY ============ -->
+<section id="play">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="kicker">05 · Play &amp; learn</div>
+      <h2>Fun corner for <span class="grad">young scientists</span></h2>
+    </div>
+    <div class="grid g2" style="margin-top:30px">
+      <div class="card reveal">
+        <div class="ic">✍️</div>
+        <h3>Write your name in DNA</h3>
+        <p>Computers store letters as 0s and 1s. DNA can store them too: every letter becomes 4 bases.</p>
+        <input class="field" id="nameIn" placeholder="Type your name" maxlength="14" style="margin-top:14px;text-transform:none;letter-spacing:1px" aria-label="Your name">
+        <div class="dnaname" id="nameOut"></div>
+      </div>
+      <div class="card quiz reveal d1" id="quiz">
+        <div class="ic">🏆</div>
+        <h3 style="margin-bottom:14px">DNA Quiz</h3>
+        <div class="qbar"><i id="qbar"></i></div>
+        <p class="q" id="qText"></p>
+        <div class="opts" id="qOpts"></div>
+        <div class="explain" id="qExplain"></div>
+        <div class="qfoot"><span id="qScore">Score 0</span><button class="btn sec" id="qNext" style="padding:10px 16px">Next →</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DOWNLOAD ============ -->
+<section id="download">
+  <div class="wrap">
+    <div class="card dl reveal" style="padding:34px">
+      <div>
+        <div class="kicker">06 · Take it with you</div>
+        <h2>Get DNA Primer on <span class="grad">your phone</span></h2>
+        <div class="appshot"><img src="assets/app-icon.png" alt="DNA Primer app icon"><div><b>DNA Primer 1.3.1</b><br><span style="color:var(--mute);font-size:14px">Android 8+ · 650 KB · works offline</span></div></div>
+        <div class="btns">
+          <a class="btn pri" href="downloads/DNA-Primer-1.3.1.apk" download>⬇ Download Android app</a>
+          <a class="btn sec" href="tool.html">💻 Use on the web</a>
+        </div>
+      </div>
+      <div style="text-align:center">
+        <div class="qr" id="qr"></div>
+        <p style="color:var(--mute);font-size:14px;margin-top:12px">Scan to open this website on your phone</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="who"><img src="assets/college-logo.png" alt=""><div><b>Paul Renaldi</b> · I B.Sc. Biotechnology<br>Department of Biotechnology, Arignar Anna College (Arts &amp; Science), Krishnagiri</div></div>
+    <div>Tm: nearest-neighbour method (SantaLucia) · Data: NCBI<br>© 2026 DNA Primer · <i>Wisdom Wins Time</i></div>
+  </div>
+</footer>
+<button class="toTop" id="toTop" aria-label="Back to top">↑</button>
+
+<script src="js/engine.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id)};
+var COLORS={A:"#34d399",T:"#f87171",G:"#fbbf24",C:"#60a5fa"};
+var reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ---------- loader ---------- */
+(function(){
+  var L=$("loader"),bar=$("lBar"),pct=$("lPct"),bases=$("lBases"),p=0,done=false;
+  var B="ATGC";
+  function finish(){if(done)return;done=true;bar.style.width="100%";pct.textContent="100%";setTimeout(function(){L.classList.add("done");startCounters();},250);}
+  var iv=setInterval(function(){
+    p+=Math.random()*4+1.2; if(p>=100){p=100;clearInterval(iv);finish();}
+    bar.style.width=p+"%"; pct.textContent=Math.floor(p)+"% · reading DNA";
+    var s="";for(var i=0;i<16;i++){var b=B[Math.random()*4|0];s+='<b style="color:'+COLORS[b]+'">'+b+'</b>';}
+    bases.innerHTML=s;
+  },55);
+  L.addEventListener("click",function(){clearInterval(iv);finish();});
+})();
+
+/* ---------- typing line ---------- */
+(function(){
+  var lines=["> paste a gene sequence","> find forward + reverse primers","> check GC % and Tm","> copy the gene with PCR ✓"],li=0,ci=0,del=false,el=$("typer");
+  function tick(){var t=lines[li];
+    if(!del){ci++;if(ci>t.length){del=true;return setTimeout(tick,1400);}}
+    else{ci--;if(ci<0){del=false;ci=0;li=(li+1)%lines.length;}}
+    el.textContent=t.slice(0,ci);setTimeout(tick,del?25:55);}
+  tick();
+})();
+
+/* ---------- counters ---------- */
+function startCounters(){
+  document.querySelectorAll("[data-count]").forEach(function(el){
+    var end=+el.dataset.count,suf=el.dataset.suffix||"",t0=null;
+    function f(ts){if(!t0)t0=ts;var k=Math.min(1,(ts-t0)/1400);el.textContent=Math.round(end*(1-Math.pow(1-k,3)))+suf;if(k<1)requestAnimationFrame(f);}
+    requestAnimationFrame(f);
+  });
+}
+
+/* ---------- 3D helix ---------- */
+(function(){
+  var cv=$("helix"),ctx=cv.getContext("2d"),W,H,dpr;
+  function size(){dpr=Math.min(2,window.devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);}
+  size();addEventListener("resize",size);
+  var seq="ATGGCTAGCAAAGGAGAAGAACTTTTCACTGGAGTTGTCCC",N=30,rot=0,mx=0;
+  addEventListener("mousemove",function(e){mx=(e.clientX/innerWidth-.5);});
+  var comp={A:"T",T:"A",G:"C",C:"G"};
+  function frame(){
+    ctx.clearRect(0,0,W,H);
+    rot+=reduce?0:0.018+mx*0.02;
+    var amp=Math.min(W*0.28,150),step=H/(N+1),cx=W/2,items=[];
+    for(var i=0;i<N;i++){
+      var y=step*(i+1),a=i*0.42+rot,x1=Math.sin(a)*amp,z1=Math.cos(a),x2=Math.sin(a+Math.PI)*amp,z2=Math.cos(a+Math.PI);
+      var b=seq[i%seq.length];
+      items.push({y:y,x1:cx+x1,z1:z1,x2:cx+x2,z2:z2,b:b,c:comp[b]});
+    }
+    // rungs
+    items.forEach(function(it){
+      var mid=(it.x1+it.x2)/2,depth=(it.z1+it.z2)/2;
+      ctx.lineWidth=3;ctx.globalAlpha=.35+.25*(1+Math.min(it.z1,it.z2))/2;
+      ctx.strokeStyle=COLORS[it.b];ctx.beginPath();ctx.moveTo(it.x1,it.y);ctx.lineTo(mid,it.y);ctx.stroke();
+      ctx.strokeStyle=COLORS[it.c];ctx.beginPath();ctx.moveTo(mid,it.y);ctx.lineTo(it.x2,it.y);ctx.stroke();
+    });
+    // backbones
+    [["x1","z1","#22d3ee"],["x2","z2","#a78bfa"]].forEach(function(k){
+      ctx.globalAlpha=.9;ctx.lineWidth=4;ctx.strokeStyle=k[2];ctx.shadowColor=k[2];ctx.shadowBlur=14;ctx.beginPath();
+      items.forEach(function(it,i){i?ctx.lineTo(it[k[0]],it.y):ctx.moveTo(it[k[0]],it.y);});ctx.stroke();ctx.shadowBlur=0;
+    });
+    // nodes
+    items.forEach(function(it){
+      [[it.x1,it.z1,"#22d3ee"],[it.x2,it.z2,"#a78bfa"]].forEach(function(n){
+        var r=4+3*(n[1]+1)/2;ctx.globalAlpha=.5+.5*(n[1]+1)/2;ctx.fillStyle=n[2];ctx.shadowColor=n[2];ctx.shadowBlur=18;
+        ctx.beginPath();ctx.arc(n[0],it.y,r,0,7);ctx.fill();ctx.shadowBlur=0;
+      });
+    });
+    ctx.globalAlpha=1;requestAnimationFrame(frame);
+  }
+  frame();
+})();
+
+/* ---------- background floating letters ---------- */
+(function(){
+  var cv=$("bgfx"),ctx=cv.getContext("2d"),P=[];
+  function size(){cv.width=innerWidth;cv.height=innerHeight;}
+  size();addEventListener("resize",size);
+  for(var i=0;i<42;i++)P.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,v:.2+Math.random()*.5,b:"ATGC"[i%4],s:10+Math.random()*12,o:.05+Math.random()*.12});
+  function f(){ctx.clearRect(0,0,cv.width,cv.height);
+    P.forEach(function(p){p.y-=reduce?0:p.v;if(p.y<-20){p.y=cv.height+20;p.x=Math.random()*cv.width;}
+      ctx.globalAlpha=p.o;ctx.fillStyle=COLORS[p.b];ctx.font="700 "+p.s+"px JetBrains Mono, monospace";ctx.fillText(p.b,p.x,p.y);});
+    requestAnimationFrame(f);}
+  f();
+  var g=$("glow");addEventListener("mousemove",function(e){g.style.left=e.clientX+"px";g.style.top=e.clientY+"px";});
+})();
+
+/* ---------- primer binding demo ---------- */
+(function(){
+  var tpl="TACCGATCTCAAACTAGGACCGAGTCGGATCA",primer=DNA.complement(tpl.slice(6,26));
+  function col(s){return s.split("").map(function(b){return '<span class="s'+b+'">'+b+'</span>';}).join("");}
+  var sp=function(n){return new Array(n+1).join("&nbsp;");};
+  $("tplStrand").innerHTML="3' "+col(tpl)+" 5'";
+  $("ticks").innerHTML=sp(9)+new Array(21).join("|");
+  $("primerRow").innerHTML=sp(9)+'<span class="primerbar">'+primer+"</span>"+' <span style="color:var(--pk);font-size:12px;letter-spacing:0">← primer</span>';
+})();
+
+/* ---------- PCR steps + simulator ---------- */
+(function(){
+  var steps=document.querySelectorAll(".step"),i=0,temps=[[95,"#f87171"],[55,"#60a5fa"],[72,"#fbbf24"]];
+  function go(){steps.forEach(function(s,k){s.classList.toggle("on",k===i);});
+    $("thermo").style.width=temps[i][0]+"%";$("thermo").style.background=temps[i][1];$("thermoT").textContent=temps[i][0]+"°C";i=(i+1)%3;}
+  go();setInterval(go,1800);
+  var r=$("cycR");
+  function upd(){var n=+r.value,c=Math.pow(2,n);$("cyc").textContent=n;$("copies").textContent=c.toLocaleString("en-IN");
+    $("copyText").textContent=n>=30?"over a billion copies, enough to see as a band on a gel!":"copies of the gene from 1 starting molecule";
+    var d=Math.min(c,256),h="";for(var k=0;k<d;k++)h+='<i style="animation-delay:'+(k*3)+'ms"></i>';$("dots").innerHTML=h;}
+  r.oninput=upd;upd();
+})();
+
+/* ---------- try a primer ---------- */
+(function(){
+  var inp=$("tryIn");
+  function col(s){return s.split("").map(function(b){return '<span class="s'+b+'">'+b+'</span>';}).join("");}
+  function run(){
+    var raw=inp.value.toUpperCase().replace(/[^ACGTRYSWKMBDHVN]/g,"");
+    if(inp.value.toUpperCase()!==raw)inp.value=raw;
+    if(raw.length<6){$("mLen").textContent=raw.length;$("mGC").textContent="–";$("mTm").textContent="–";$("tryChecks").innerHTML='<li class="info">Type at least 6 bases (A, T, G, C).</li>';$("tryColor").innerHTML=col(raw);$("tryComp").innerHTML="";$("gcFill").style.width="0";return;}
+    var gc=DNA.gcPercent(raw),tm=DNA.tmInfo(raw);
+    var g=typeof gc==="object"?gc.mid!=null?gc.mid:gc.gc:gc;
+    $("mLen").textContent=raw.length;
+    $("mGC").textContent=Math.round(g)+"%";
+    $("mTm").textContent=(tm.mid).toFixed(1)+"°";
+    $("gcFill").style.width=g+"%";
+    $("tryColor").innerHTML="5′ "+col(raw)+" 3′";
+    $("tryComp").innerHTML="3′ "+col(DNA.complement(raw))+" 5′";
+    var c=DNA.check(raw),list=(c&&c.notes)||c||[];
+    if(!Array.isArray(list))list=[];
+    $("tryChecks").innerHTML=list.slice(0,6).map(function(x){return '<li class="'+(x.level||"info")+'">'+x.text+"</li>";}).join("")||'<li class="ok">Looks good.</li>';
+  }
+  inp.addEventListener("input",run);
+  document.querySelectorAll(".chip").forEach(function(c){c.onclick=function(){inp.value=c.dataset.p;run();};});
+  run();
+})();
+
+/* ---------- name in DNA ---------- */
+(function(){
+  var M="ACGT",comp={A:"T",T:"A",G:"C",C:"G"};
+  function enc(name){var out="";for(var i=0;i<name.length;i++){var c=name.charCodeAt(i)&255;for(var k=3;k>=0;k--)out+=M[(c>>(k*2))&3];}return out;}
+  function run(){var n=$("nameIn").value.trim();
+    if(!n){$("nameOut").innerHTML='<span style="color:var(--mute)">Your DNA code will appear here…</span>';return;}
+    var s=enc(n).slice(0,64);
+    function row(str,cls){return '<div class="row '+cls+'">'+str.split("").map(function(b,i){return '<span style="background:'+COLORS[b]+';animation-delay:'+(i*12)+'ms">'+b+'</span>';}).join("")+"</div>";}
+    $("nameOut").innerHTML=row(s,"")+'<div class="link">'+s.split("").map(function(){return"<i></i>";}).join("")+"</div>"+row(s.split("").map(function(b){return comp[b];}).join(""),"bottom")+'<p style="color:var(--mute);font-size:13px;margin:10px 0 0">"'+n.replace(/[<>&]/g,"")+'" = '+s.length+" bases · top strand + its partner strand</p>";}
+  $("nameIn").addEventListener("input",run);run();
+})();
+
+/* ---------- quiz ---------- */
+(function(){
+  var Q=[
+    ["Which base pairs with Adenine (A)?",["Guanine (G)","Thymine (T)","Cytosine (C)","Uracil (U)"],1,"A always pairs with T using 2 hydrogen bonds."],
+    ["What does PCR do?",["Cuts DNA","Makes many copies of DNA","Colours DNA","Destroys bacteria"],1,"PCR is a DNA photocopier: each cycle doubles the DNA."],
+    ["How long is a typical PCR primer?",["2–5 bases","18–25 bases","500 bases","1 million bases"],1,"Primers are short: about 18 to 25 bases."],
+    ["What is the ideal GC content of a primer?",["0–10%","40–60%","90–100%","It does not matter"],1,"40–60% GC gives a stable, specific primer."],
+    ["At which temperature does DNA separate in PCR?",["37°C","55°C","72°C","95°C"],3,"At 95°C the two strands split apart (denaturation)."],
+    ["Which enzyme builds new DNA in PCR?",["Amylase","Taq polymerase","Pepsin","Lipase"],1,"Taq polymerase comes from a hot-spring bacterium, so it survives the heat."],
+    ["After 10 PCR cycles, 1 DNA molecule becomes about…",["10 copies","100 copies","1,024 copies","20 copies"],2,"2¹⁰ = 1,024. The copies double every cycle."]
+  ],i=0,score=0,answered=false;
+  function show(){var q=Q[i];answered=false;$("qText").textContent=(i+1)+". "+q[0];$("qExplain").textContent="";
+    $("qbar").style.width=(i/Q.length*100)+"%";
+    $("qOpts").innerHTML=q[1].map(function(o,k){return '<button class="opt" data-k="'+k+'">'+o+"</button>";}).join("");
+    $("qOpts").querySelectorAll(".opt").forEach(function(b){b.onclick=function(){if(answered)return;answered=true;var k=+b.dataset.k;
+      $("qOpts").children[q[2]].classList.add("right");if(k!==q[2])b.classList.add("wrong");else score++;
+      $("qExplain").textContent=(k===q[2]?"✅ Correct! ":"❌ Not quite. ")+q[3];$("qScore").textContent="Score "+score+" / "+Q.length;};});
+    $("qNext").textContent=i===Q.length-1?"Finish":"Next →";}
+  $("qNext").onclick=function(){
+    if(i===Q.length-1){$("qbar").style.width="100%";$("qText").textContent=score>=6?"🏆 DNA Champion! "+score+"/"+Q.length:score>=4?"🎉 Great job! "+score+"/"+Q.length:"👍 Good try! "+score+"/"+Q.length;
+      $("qOpts").innerHTML="";$("qExplain").textContent="Thanks for playing. Ask us about the DNA Primer app!";$("qNext").textContent="Play again";i=-1;score=0;return;}
+    if(i===-1){i=0;$("qScore").textContent="Score 0";return show();}
+    i++;show();};
+  show();
+})();
+
+/* ---------- QR ---------- */
+(function(){
+  try{new QRCode($("qr"),{text:location.href.split("#")[0],width:180,height:180,colorDark:"#070c1b",colorLight:"#ffffff"});}
+  catch(e){$("qr").innerHTML='<div style="width:180px;height:180px;display:grid;place-items:center;color:#070c1b;font:600 13px Inter;text-align:center;padding:10px">'+location.host+"</div>";}
+})();
+
+/* ---------- reveal on scroll, nav highlight, top button, fullscreen ---------- */
+(function(){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}});},{threshold:.12});
+  document.querySelectorAll(".reveal").forEach(function(el){io.observe(el);});
+  var links=document.querySelectorAll(".links a[href^='#']");
+  var so=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)links.forEach(function(a){a.classList.toggle("on",a.getAttribute("href")==="#"+e.target.id);});});},{rootMargin:"-45% 0px -50% 0px"});
+  document.querySelectorAll("section[id]").forEach(function(s){so.observe(s);});
+  var tt=$("toTop");addEventListener("scroll",function(){tt.classList.toggle("on",scrollY>600);});tt.onclick=function(){scrollTo({top:0,behavior:"smooth"});};
+  $("fsBtn").onclick=function(){if(!document.fullscreenElement)document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();else document.exitFullscreen();};
+})();
+})();
+</script>
+</body>
+</html>
